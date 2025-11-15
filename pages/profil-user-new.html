@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - BSI UMKM Center Yogyakarta</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* RESET */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* VARIABLES */
+        :root {
+            --primary-teal: #00A39D;
+            --secondary-orange: #F8AD3C;
+            --text-primary: #2C3E50;
+            --text-secondary: #7F8C8D;
+            --text-muted: #6C757D;
+            --gray-50: #F8F9FA;
+            --gray-100: #E9ECEF;
+            --gray-200: #DEE2E6;
+            --white: #FFFFFF;
+            --error: #E74C3C;
+            --dashboard-bg: #F5F6FA;
+            --success: #10B981;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--dashboard-bg);
+            color: var(--text-primary);
+        }
+        
+        /* LAYOUT */
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            grid-template-rows: 70px 1fr;
+            grid-template-areas: "sidebar header" "sidebar main";
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .dashboard-sidebar {
+            grid-area: sidebar;
+            background: var(--primary-teal);
+            overflow-y: auto;
+            height: 100vh;
+        }
+        
+        .dashboard-header {
+            grid-area: header;
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .dashboard-main {
+            grid-area: main;
+            padding: 20px;
+            overflow-y: auto;
+            height: calc(100vh - 70px);
+        }
+        
+        /* SIDEBAR */
+        .sidebar {
+            padding: 24px 0;
+        }
+        
+        .sidebar__logo {
+            padding: 40px 24px 40px 24px;
+            margin-bottom: 32px;
+            background: var(--primary-teal);
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0;
+            position: relative;
+        }
+        
+        .logo-text {
+            color: white;
+            text-align: left;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .logo-text__brand {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -1px;
+            position: relative;
+        }
+        
+        .logo-text__subtitle {
+            font-size: 12px;
+            font-weight: 400;
+            margin-top: auto;
+            padding-bottom: 2px;
+            color: white;
+        }
+        
+        .logo-star {
+            width: 20px;
+            height: 20px;
+            color: var(--secondary-orange);
+            margin-left: 4px;
+            margin-bottom: 8px;
+        }
+        
+        .nav-list {
+            list-style: none;
+            padding: 0 16px;
+        }
+        
+        .nav-item {
+            margin-bottom: 4px;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .nav-item--active .nav-link {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .nav-icon {
+            width: 18px;
+            font-size: 16px;
+        }
+        
+        /* HEADER */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            height: 70px;
+            position: relative;
+        }
+        
+        .header__toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+        
+        .header__search {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+        
+        .search-input {
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: var(--text-primary);
+            background: transparent;
+            padding: 8px 0;
+        }
+        
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .search-decoration {
+            position: absolute;
+            left: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 120px;
+            height: auto;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        
+        .header__actions {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            position: relative;
+        }
+        
+        .header-decoration-right {
+            position: absolute;
+            right: 200px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 140px;
+            height: auto;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        
+        .user-profile__toggle {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .user-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+        }
+        
+        .user-info {
+            text-align: left;
+        }
+        
+        .user-name {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .user-role {
+            display: block;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .profile-dropdown {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .user-profile__toggle.active .profile-dropdown {
+            transform: rotate(180deg);
+        }
+        
+        /* PROFILE DROPDOWN MENU */
+        .profile-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            min-width: 180px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            overflow: hidden;
+        }
+        
+        .profile-dropdown-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .profile-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: background 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .profile-menu-item:hover {
+            background: var(--gray-50);
+        }
+        
+        .profile-menu-item i {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+        
+        /* BREADCRUMBS */
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .breadcrumb-item {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item:hover {
+            color: var(--primary-teal);
+        }
+        
+        .breadcrumb-item--active {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .breadcrumb-separator {
+            color: var(--text-muted);
+        }
+        
+        /* PAGE TITLE */
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+        }
+        
+        /* PROFILE CONTENT */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .profile-card-full {
+            grid-column: 1 / -1;
+        }
+        
+        .profile-card__title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+        
+        /* PROFILE HEADER CARD */
+        .profile-header-card {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .profile-avatar-section {
+            position: relative;
+        }
+        
+        .profile-avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .profile-avatar-edit {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 32px;
+            height: 32px;
+            background: var(--primary-teal);
+            border-radius: 50%;
+            border: 3px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .profile-avatar-edit:hover {
+            background: #008F8A;
+        }
+        
+        .profile-header-info {
+            flex: 1;
+        }
+        
+        .profile-header-name {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        
+        .profile-header-role {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+        
+        .profile-header-meta {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+        }
+        
+        .profile-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+        }
+        
+        .profile-meta-item i {
+            color: var(--primary-teal);
+        }
+        
+        /* FORM STYLES */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-primary);
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+        }
+        
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-primary);
+            resize: vertical;
+            min-height: 100px;
+            font-family: 'Lato', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        /* BUTTONS */
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+        
+        .btn {
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-cancel {
+            background: var(--gray-100);
+            color: var(--text-primary);
+        }
+        
+        .btn-cancel:hover {
+            background: var(--gray-200);
+        }
+        
+        .btn-save {
+            background: var(--primary-teal);
+            color: white;
+        }
+        
+        .btn-save:hover {
+            background: #008F8A;
+        }
+        
+        /* INFO DISPLAY */
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .info-value {
+            font-size: 14px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-sidebar {
+                position: fixed;
+                left: -260px;
+                width: 260px;
+                z-index: 1000;
+                transition: left 0.3s ease;
+            }
+            
+            .dashboard-sidebar.open {
+                left: 0;
+            }
+            
+            .header__toggle {
+                display: block;
+            }
+            
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar">
+                <div class="sidebar__logo">
+                    <div class="logo-text">
+                        <span class="logo-text__brand">BSI</span>
+                        <div>
+                            <div class="logo-text__subtitle">UMKM CENTER</div>
+                            <div class="logo-text__subtitle">YOGYAKARTA</div>
+                        </div>
+                        <svg class="logo-star" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                </div>
+                <nav>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="dashboard-user.html" class="nav-link">
+                                <i class="nav-icon fas fa-th-large"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="kelola-produk-user.html" class="nav-link">
+                                <i class="nav-icon fas fa-box"></i>
+                                <span>Kelola Produk</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="kelola-keuangan-user.html" class="nav-link">
+                                <i class="nav-icon fas fa-wallet"></i>
+                                <span>Kelola Keuangan</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="laporan-penjualan-user.html" class="nav-link">
+                                <i class="nav-icon fas fa-clipboard-list"></i>
+                                <span>Laporan</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="bantuan-user.html" class="nav-link">
+                                <i class="nav-icon fas fa-question-circle"></i>
+                                <span>Bantuan</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        
+        <!-- HEADER -->
+        <header class="dashboard-header">
+            <div class="header">
+                <button class="header__toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header__search">
+                    <i class="fas fa-search" style="color: #6C757D;"></i>
+                    <input type="text" class="search-input" placeholder="Type to search...">
+                    <img src="../assets/images/Shape Left Down.webp" alt="" class="search-decoration">
+                </div>
+                <div class="header__actions">
+                    <img src="../assets/images/Shape Right Up.webp" alt="" class="header-decoration-right">
+                    <div class="user-profile__toggle" id="userProfileToggle">
+                        <img src="https://ui-avatars.com/api/?name=Thomas+Anree&background=00A39D&color=fff" class="user-avatar">
+                        <div class="user-info">
+                            <span class="user-name">Thomas Anree</span>
+                            <span class="user-role">Admin Basreng Bakar</span>
+                        </div>
+                        <i class="fas fa-chevron-down profile-dropdown"></i>
+                        
+                        <!-- Dropdown Menu -->
+                        <div class="profile-dropdown-menu" id="profileDropdownMenu">
+                            <a href="profil-user.html" class="profile-menu-item">
+                                <i class="fas fa-user-edit"></i>
+                                <span>Profile</span>
+                            </a>
+                            <a href="login.html" class="profile-menu-item">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Keluar</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+            <!-- BREADCRUMBS -->
+            <div class="breadcrumbs">
+                <a href="dashboard-user.html" class="breadcrumb-item">Dashboard</a>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item breadcrumb-item--active">Profil</span>
+            </div>
+            
+            <!-- PAGE TITLE -->
+            <h1 class="page-title">Profil Pengguna</h1>
+            
+            <!-- PROFILE HEADER -->
+            <div class="profile-header-card">
+                <div class="profile-avatar-section">
+                    <img src="https://ui-avatars.com/api/?name=Thomas+Anree&background=00A39D&color=fff&size=100" alt="Profile" class="profile-avatar-large">
+                    <div class="profile-avatar-edit">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+                <div class="profile-header-info">
+                    <h2 class="profile-header-name">Thomas Anree</h2>
+                    <p class="profile-header-role">Admin Basreng Bakar</p>
+                    <div class="profile-header-meta">
+                        <div class="profile-meta-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>thomas.anree@email.com</span>
+                        </div>
+                        <div class="profile-meta-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+62 812-3456-7890</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PROFILE CONTENT -->
+            <div class="profile-container">
+                <!-- INFORMASI PRIBADI -->
+                <div class="profile-card">
+                    <h3 class="profile-card__title">Informasi Pribadi</h3>
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label">Nama Lengkap</label>
+                            <input type="text" class="form-input" value="Thomas Anree" placeholder="Masukkan nama lengkap">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" value="thomas.anree@email.com" placeholder="Masukkan email">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nomor Telepon</label>
+                            <input type="tel" class="form-input" value="+62 812-3456-7890" placeholder="Masukkan nomor telepon">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tanggal Lahir</label>
+                            <input type="date" class="form-input" value="1990-05-15">
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- INFORMASI UMKM -->
+                <div class="profile-card">
+                    <h3 class="profile-card__title">Informasi UMKM</h3>
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label">Nama UMKM</label>
+                            <input type="text" class="form-input" value="Basreng Bakar" placeholder="Masukkan nama UMKM">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Kategori</label>
+                            <input type="text" class="form-input" value="Makanan & Minuman" placeholder="Masukkan kategori">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nomor Rekening</label>
+                            <input type="text" class="form-input" value="1234567890" placeholder="Masukkan nomor rekening">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nama Bank</label>
+                            <input type="text" class="form-input" value="Bank Syariah Indonesia" placeholder="Masukkan nama bank">
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- ALAMAT -->
+                <div class="profile-card profile-card-full">
+                    <h3 class="profile-card__title">Alamat</h3>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Provinsi</label>
+                                <input type="text" class="form-input" value="Daerah Istimewa Yogyakarta" placeholder="Masukkan provinsi">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Kota/Kabupaten</label>
+                                <input type="text" class="form-input" value="Kota Yogyakarta" placeholder="Masukkan kota">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Kecamatan</label>
+                                <input type="text" class="form-input" value="Gondokusuman" placeholder="Masukkan kecamatan">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Kode Pos</label>
+                                <input type="text" class="form-input" value="55223" placeholder="Masukkan kode pos">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Alamat Lengkap</label>
+                            <textarea class="form-textarea" placeholder="Masukkan alamat lengkap">Jl. Kaliurang KM 5.5, Yogyakarta</textarea>
+                        </div>
+                        
+                        <!-- BUTTONS -->
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-cancel">Batal</button>
+                            <button type="button" class="btn btn-save">Simpan Perubahan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // Sidebar toggle for mobile
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        
+        if (sidebarToggle && sidebar) {
+            sidebarToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('open');
+            });
+            
+            // Close sidebar when clicking outside
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth <= 1024) {
+                    if (!sidebar.contains(e.target) && !sidebarToggle.contains(e.target)) {
+                        sidebar.classList.remove('open');
+                    }
+                }
+            });
+        }
+        
+        // ===== PROFILE DROPDOWN =====
+        const userProfileToggle = document.getElementById('userProfileToggle');
+        const profileDropdownMenu = document.getElementById('profileDropdownMenu');
+        
+        if (userProfileToggle && profileDropdownMenu) {
+            // Toggle dropdown
+            userProfileToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                userProfileToggle.classList.toggle('active');
+                profileDropdownMenu.classList.toggle('active');
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!userProfileToggle.contains(e.target)) {
+                    userProfileToggle.classList.remove('active');
+                    profileDropdownMenu.classList.remove('active');
+                }
+            });
+            
+            // Prevent dropdown from closing when clicking inside
+            profileDropdownMenu.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        }
+        
+        // Profile Avatar Edit
+        document.querySelector('.profile-avatar-edit').addEventListener('click', function() {
+            alert('Fitur upload foto akan segera tersedia');
+        });
+    </script>
+</body>
+</html>

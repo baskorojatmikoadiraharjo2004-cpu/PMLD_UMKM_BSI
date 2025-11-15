@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - BSI UMKM Centre Yogyakarta</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #00A39D;
+            --secondary-orange: #F8AD3C;
+            --text-primary: rgba(38, 43, 67, 0.9);
+            --text-secondary: rgba(38, 43, 67, 0.7);
+            --text-tertiary: #637381;
+            --black: #212B36;
+            --dark: #1C2434;
+            --white: #FFFFFF;
+            --gray: #EFF4FB;
+            --gray-2: #F8FAFC;
+            --slate-200: #E2E8F0;
+            --slate-500: #64748B;
+            --slate-50: #F8FAFC;
+            --green: #10B981;
+            --bg-paper: #FFFFFF;
+            --bg-avatar: #F0EFF0;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: #F5F5F5;
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: var(--primary-teal);
+            color: white;
+            padding: 40px 25px;
+            position: fixed;
+            width: 280px;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .logo-text {
+            position: relative;
+            margin-bottom: 56px;
+        }
+
+        .logo-text__brand {
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            font-size: 52px;
+            line-height: 1;
+            color: white;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo-text__subtitle {
+            font-family: 'Lato', sans-serif;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 1.2;
+            letter-spacing: 2.5px;
+            color: white;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .logo-star {
+            position: absolute;
+            top: -18px;
+            left: 60px;
+            width: 28px;
+            height: 28px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav__item {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .nav__item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav__item.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .nav__item i {
+            width: 18px;
+            text-align: center;
+        }
+
+        .nav-submenu-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .nav-submenu-toggle i.fa-chevron-down {
+            font-size: 12px;
+            transition: transform 0.3s;
+        }
+
+        .nav-submenu-toggle.active i.fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        .nav-submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding-left: 28px;
+        }
+
+        .nav-submenu.active {
+            max-height: 300px;
+        }
+
+        .nav-submenu-link {
+            display: block;
+            padding: 8px 15px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .nav-submenu-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-submenu-link.active {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 280px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* HEADER */
+        .header {
+            background: white;
+            height: 80px;
+            padding: 17px 32px;
+            box-shadow: 0px 1px 0px 0px var(--slate-200);
+            position: relative;
+            z-index: 50;
+        }
+
+        .header__content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .header__search {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header__search i {
+            color: var(--text-tertiary);
+            font-size: 18px;
+        }
+
+        .header__search input {
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: var(--text-tertiary);
+            font-family: 'Lato', sans-serif;
+            font-weight: 500;
+        }
+
+        .header__search input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .header__profile {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+        }
+
+        .header__profile-info {
+            text-align: right;
+        }
+
+        .header__profile-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--black);
+            line-height: 20px;
+        }
+
+        .header__profile-role {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            line-height: 14px;
+        }
+
+        .header__profile-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--primary-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .header__profile-dropdown {
+            color: var(--text-tertiary);
+            font-size: 16px;
+        }
+
+        /* Shape Decorations */
+        .shape-right-up {
+            position: absolute;
+            top: -12px;
+            right: -24px;
+            width: 70px;
+            height: 70px;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .shape-left-down {
+            position: absolute;
+            top: -30px;
+            left: -15px;
+            width: 100px;
+            height: 100px;
+            opacity: 0.8;
+            z-index: 0;
+            transform: rotate(180deg);
+        }
+
+        /* CONTENT WRAPPER */
+        .content-wrapper {
+            padding: 24px 32px;
+            flex: 1;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* STATS CARDS */
+        .stats-container {
+            background: white;
+            border: 1px solid var(--slate-200);
+            border-radius: 8px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+        }
+
+        .stats-grid {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .stat-card {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 8px 0;
+        }
+
+        .stat-card__content {
+            flex: 1;
+        }
+
+        .stat-card__label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            line-height: 20px;
+            margin-bottom: 6px;
+        }
+
+        .stat-card__value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 28px;
+            margin-bottom: 4px;
+        }
+
+        .stat-card__info {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            line-height: 18px;
+        }
+
+        .stat-card__icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-avatar);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-card__icon i {
+            font-size: 22px;
+            color: var(--text-primary);
+        }
+
+        .stat-divider {
+            width: 1px;
+            height: 70px;
+            background: var(--text-primary);
+            opacity: 0.15;
+            flex-shrink: 0;
+        }
+
+        /* BOTTOM SECTION */
+        .bottom-section {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* PRODUCT INTERACTIONS */
+        .product-interactions {
+            background: white;
+            border: 1px solid var(--slate-200);
+            border-radius: 8px;
+            padding: 20px;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-interactions__title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--black);
+            line-height: 24px;
+            margin-bottom: 16px;
+        }
+
+        .product-table {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-table__header {
+            display: grid;
+            grid-template-columns: 2fr 70px 65px 45px;
+            align-items: center;
+            padding: 10px 0;
+            border-top: 1px solid var(--slate-200);
+            border-bottom: 1px solid var(--slate-200);
+            margin-bottom: 8px;
+            gap: 12px;
+        }
+
+        .product-table__header span {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--slate-500);
+            line-height: 18px;
+        }
+
+        .product-table__header .col-name {
+            text-align: left;
+        }
+
+        .product-table__header .col-category {
+            text-align: left;
+        }
+
+        .product-table__header .col-price {
+            text-align: left;
+        }
+
+        .product-table__header .col-clicks {
+            text-align: right;
+        }
+
+        .product-table__body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-row {
+            display: grid;
+            grid-template-columns: 2fr 70px 65px 45px;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--slate-200);
+            gap: 12px;
+        }
+
+        .product-row:last-child {
+            border-bottom: none;
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-image {
+            width: 36px;
+            height: 36px;
+            border-radius: 4px;
+            object-fit: cover;
+            background: var(--gray-2);
+            flex-shrink: 0;
+        }
+
+        .product-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--dark);
+            line-height: 18px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-category,
+        .product-price {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--dark);
+            line-height: 18px;
+        }
+
+        .product-clicks {
+            text-align: right;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--dark);
+            line-height: 18px;
+        }
+
+        .product-interactions__footer {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--slate-200);
+        }
+
+        .btn-manage-product {
+            width: 100%;
+            background: var(--primary-teal);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Lato', sans-serif;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-manage-product:hover {
+            background: #008c87;
+        }
+
+        /* BANTUAN PENGGUNA */
+        .bantuan-pengguna {
+            background: white;
+            border: 1px solid var(--slate-200);
+            border-radius: 8px;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .bantuan-tabs-horizontal {
+            display: flex;
+            border-bottom: 2px solid var(--slate-200);
+            background: white;
+        }
+
+        .bantuan-tab-horizontal {
+            flex: 1;
+            padding: 14px 20px;
+            background: white;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-family: 'Lato', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .bantuan-tab-horizontal.active {
+            background: var(--primary-teal);
+            color: white;
+            border-bottom-color: var(--primary-teal);
+        }
+
+        .bantuan-tab-horizontal:hover {
+            background: rgba(0, 163, 157, 0.1);
+        }
+
+        .bantuan-tab-horizontal.active:hover {
+            background: var(--primary-teal);
+        }
+
+        .bantuan-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bantuan-content__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .bantuan-content__title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--black);
+            line-height: 24px;
+        }
+
+        .btn-ajukan {
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 18px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Lato', sans-serif;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-ajukan:hover {
+            background: #0d9668;
+        }
+
+        .btn-ajukan i {
+            font-size: 13px;
+        }
+
+        .bantuan-table {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bantuan-table__divider {
+            height: 1px;
+            background: var(--slate-200);
+            margin: 10px 0;
+        }
+
+        .bantuan-table__header {
+            display: grid;
+            grid-template-columns: 3fr 120px 100px;
+            align-items: center;
+            padding: 10px 0;
+            gap: 16px;
+            border-bottom: 1px solid var(--slate-200);
+            margin-bottom: 4px;
+        }
+
+        .bantuan-table__header span {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--slate-500);
+            line-height: 18px;
+        }
+
+        .bantuan-table__header .col-question {
+            text-align: left;
+        }
+
+        .bantuan-table__header .col-date {
+            text-align: center;
+        }
+
+        .bantuan-table__header .col-action {
+            text-align: right;
+        }
+
+        .bantuan-table__body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bantuan-row {
+            display: grid;
+            grid-template-columns: 3fr 120px 100px;
+            align-items: center;
+            padding: 10px 0;
+            gap: 16px;
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .bantuan-row:last-child {
+            border-bottom: none;
+        }
+
+        .bantuan-question {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 18px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .bantuan-date {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 18px;
+        }
+
+        .bantuan-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .bantuan-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            color: var(--text-tertiary);
+            transition: color 0.3s;
+        }
+
+        .bantuan-actions button:hover {
+            color: var(--primary-teal);
+        }
+
+        .bantuan-actions i {
+            font-size: 15px;
+        }
+
+        .bantuan-table__footer {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--slate-200);
+        }
+
+        .bantuan-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .bantuan-pagination__info {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--dark);
+            line-height: 18px;
+        }
+
+        .bantuan-pagination__controls {
+            display: flex;
+            gap: 6px;
+        }
+
+        .pagination-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid var(--slate-200);
+            background: var(--gray-2);
+            transition: all 0.3s;
+        }
+
+        .pagination-btn:hover {
+            background: var(--slate-200);
+        }
+
+        .pagination-btn.next {
+            background: var(--secondary-orange);
+            border-color: var(--secondary-orange);
+        }
+
+        .pagination-btn i {
+            font-size: 11px;
+            color: var(--slate-500);
+        }
+
+        .pagination-btn.next i {
+            color: white;
+        }
+
+        /* RESPONSIVE */
+        @media (min-width: 1600px) {
+            .content-wrapper {
+                padding: 32px 48px;
+            }
+
+            .bottom-section {
+                grid-template-columns: 450px 1fr;
+            }
+        }
+
+        @media (max-width: 1400px) {
+            .bottom-section {
+                grid-template-columns: 380px 1fr;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .bottom-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-interactions,
+            .bantuan-pengguna {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .stats-grid {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 16px;
+            }
+
+            .stat-divider {
+                display: none;
+            }
+
+            .stat-card {
+                padding: 12px;
+                border: 1px solid var(--slate-200);
+                border-radius: 8px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-wrapper {
+                padding: 16px;
+            }
+
+            .shape-right-up,
+            .shape-left-down {
+                display: none;
+            }
+
+            .header {
+                padding: 17px 16px;
+            }
+
+            .header__profile-info {
+                display: none;
+            }
+
+            .stats-container {
+                padding: 16px;
+            }
+
+            .product-table__header,
+            .product-row {
+                grid-template-columns: 2fr 60px 60px 40px;
+                gap: 8px;
+            }
+
+            .bantuan-table__header,
+            .bantuan-row {
+                grid-template-columns: 2fr 90px 70px;
+                gap: 8px;
+            }
+
+            .bantuan-content__header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .bantuan-tab-horizontal {
+                font-size: 12px;
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo-text">
+                <div class="logo-text__brand">
+                    BSI
+                    <svg class="logo-star" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 0L17.1432 10.8568L28 14L17.1432 17.1432L14 28L10.8568 17.1432L0 14L10.8568 10.8568L14 0Z" fill="#F8AD3C"/>
+                    </svg>
+                </div>
+                <span class="logo-text__subtitle">UMKM CENTER</span>
+                <span class="logo-text__subtitle">YOGYAKARTA</span>
+            </div>
+
+            <nav class="nav">
+                <a href="dashboard-admin.html" class="nav__item active">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav__item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Kelola Produk</span>
+                </a>
+                <a href="#" class="nav__item">
+                    <i class="fas fa-user"></i>
+                    <span>Kelola Keuangan</span>
+                </a>
+                
+                <!-- Kelola UMKM with submenu -->
+                <div class="nav__item">
+                    <div class="nav-submenu-toggle" id="kelolaUmkmToggle">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-list"></i>
+                            <span>Kelola UMKM</span>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="nav-submenu" id="kelolaUmkmSubmenu">
+                    <a href="pesanan.html" class="nav-submenu-link">Pesanan</a>
+                    <a href="pengiriman.html" class="nav-submenu-link">Pengiriman</a>
+                    <a href="penjualan.html" class="nav-submenu-link">Penjualan</a>
+                </div>
+
+                <!-- Kelola Pengguna with submenu -->
+                <div class="nav__item">
+                    <div class="nav-submenu-toggle" id="kelolaPenggunaToggle">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-list"></i>
+                            <span>Kelola Pengguna</span>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="nav-submenu" id="kelolaPenggunaSubmenu">
+                    <a href="kelola-pengguna.html" class="nav-submenu-link">Kelola Pengguna</a>
+                    <a href="pesanan.html" class="nav-submenu-link">Pesanan</a>
+                    <a href="pengiriman.html" class="nav-submenu-link">Pengiriman</a>
+                    <a href="penjualan.html" class="nav-submenu-link">Penjualan</a>
+                </div>
+
+                <!-- Bantuan with submenu -->
+                <div class="nav__item">
+                    <div class="nav-submenu-toggle" id="bantuanToggle">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-list"></i>
+                            <span>Bantuan</span>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="nav-submenu" id="bantuanSubmenu">
+                    <a href="#" class="nav-submenu-link">FAQ</a>
+                    <a href="#" class="nav-submenu-link">Hubungi Kami</a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <header class="header">
+                <img src="../assets/images/Shape Right Up.webp" alt="" class="shape-right-up">
+                <img src="../assets/images/Shape Left Down.webp" alt="" class="shape-left-down">
+                
+                <div class="header__content">
+                    <div class="header__search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Type to search...">
+                    </div>
+
+                    <div class="header__profile">
+                        <div class="header__profile-info">
+                            <div class="header__profile-name">Thomas Anree</div>
+                            <div class="header__profile-role">Admin Basreng Bakar</div>
+                        </div>
+                        <div class="header__profile-avatar">TA</div>
+                        <i class="fas fa-chevron-down header__profile-dropdown"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <!-- STATS SECTION -->
+                <div class="stats-container">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-card__content">
+                                <div class="stat-card__label">Total Saldo dapat ditarik</div>
+                                <div class="stat-card__value">Rp. 2,909,000,0</div>
+                                <div class="stat-card__info">1,6k pesanan</div>
+                            </div>
+                            <div class="stat-card__icon">
+                                <i class="far fa-calendar-check"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-divider"></div>
+
+                        <div class="stat-card">
+                            <div class="stat-card__content">
+                                <div class="stat-card__label">Pendapatan Bulan ini</div>
+                                <div class="stat-card__value">Rp. 377,000,00</div>
+                                <div class="stat-card__info">210 pesanan</div>
+                            </div>
+                            <div class="stat-card__icon">
+                                <i class="far fa-calendar-alt"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-divider"></div>
+
+                        <div class="stat-card">
+                            <div class="stat-card__content">
+                                <div class="stat-card__label">Pendapatan Hari ini</div>
+                                <div class="stat-card__value">Rp. 10,777,00</div>
+                                <div class="stat-card__info">33 pesanan</div>
+                            </div>
+                            <div class="stat-card__icon">
+                                <i class="far fa-calendar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM SECTION -->
+                <div class="bottom-section">
+                    <!-- PRODUCT INTERACTIONS -->
+                    <div class="product-interactions">
+                        <h2 class="product-interactions__title">Interaksi Produk</h2>
+                        
+                        <div class="product-table">
+                            <div class="product-table__header">
+                                <span class="col-name">Nama Produk</span>
+                                <span class="col-category">Kategori</span>
+                                <span class="col-price">Harga</span>
+                                <span class="col-clicks">Klik</span>
+                            </div>
+
+                            <div class="product-table__body">
+                                <div class="product-row">
+                                    <div class="product-info">
+                                        <img src="https://via.placeholder.com/50" alt="Product" class="product-image">
+                                        <span class="product-name">Apple Watch Series 7</span>
+                                    </div>
+                                    <span class="product-category">FnB</span>
+                                    <span class="product-price">Rp 20.000</span>
+                                    <span class="product-clicks">22</span>
+                                </div>
+
+                                <div class="product-row">
+                                    <div class="product-info">
+                                        <img src="https://via.placeholder.com/50" alt="Product" class="product-image">
+                                        <span class="product-name">Apple Watch Series 7</span>
+                                    </div>
+                                    <span class="product-category">FnB</span>
+                                    <span class="product-price">Rp 20.000</span>
+                                    <span class="product-clicks">22</span>
+                                </div>
+
+                                <div class="product-row">
+                                    <div class="product-info">
+                                        <img src="https://via.placeholder.com/50" alt="Product" class="product-image">
+                                        <span class="product-name">Apple Watch Series 7</span>
+                                    </div>
+                                    <span class="product-category">FnB</span>
+                                    <span class="product-price">Rp 20.000</span>
+                                    <span class="product-clicks">22</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-interactions__footer">
+                            <button class="btn-manage-product">Kelola Produk</button>
+                        </div>
+                    </div>
+
+                    <!-- BANTUAN PENGGUNA -->
+                    <div class="bantuan-pengguna">
+                        <!-- Horizontal Tabs -->
+                        <div class="bantuan-tabs-horizontal">
+                            <button class="bantuan-tab-horizontal active" data-tab="bantuan">
+                                Bantuan Pengguna
+                            </button>
+                            <button class="bantuan-tab-horizontal" data-tab="riwayat">
+                                Riwayat Pertanyaan
+                            </button>
+                        </div>
+
+                        <!-- Content Area -->
+                        <div class="bantuan-content">
+                            <div class="bantuan-content__header">
+                                <h2 class="bantuan-content__title">Pertanyaan</h2>
+                                <button class="btn-ajukan">
+                                    <i class="fas fa-user-plus"></i>
+                                    <span>Ajukan Pertanyaan</span>
+                                </button>
+                            </div>
+
+                            <div class="bantuan-table">
+                                <div class="bantuan-table__header">
+                                    <span class="col-question">Pertanyaan</span>
+                                    <span class="col-date">Tanggal</span>
+                                    <span class="col-action">Aksi</span>
+                                </div>
+
+                                <div class="bantuan-table__body">
+                                    <div class="bantuan-row">
+                                        <div class="bantuan-question">available alteration in some Ipsum</div>
+                                        <div class="bantuan-date">25 Nov, 2024</div>
+                                        <div class="bantuan-actions">
+                                            <button><i class="far fa-eye"></i></button>
+                                            <button><i class="fas fa-print"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="bantuan-row">
+                                        <div class="bantuan-question">available alteration in some Ipsum</div>
+                                        <div class="bantuan-date">25 Nov, 2024</div>
+                                        <div class="bantuan-actions">
+                                            <button><i class="far fa-eye"></i></button>
+                                            <button><i class="fas fa-print"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bantuan-table__footer">
+                                    <div class="bantuan-pagination">
+                                        <div class="bantuan-pagination__info">1-5 of 29</div>
+                                        <div class="bantuan-pagination__controls">
+                                            <button class="pagination-btn prev">
+                                                <i class="fas fa-chevron-left"></i>
+                                            </button>
+                                            <button class="pagination-btn next">
+                                                <i class="fas fa-chevron-right"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Submenu toggles
+        const kelolaUmkmToggle = document.getElementById('kelolaUmkmToggle');
+        const kelolaUmkmSubmenu = document.getElementById('kelolaUmkmSubmenu');
+        const kelolaPenggunaToggle = document.getElementById('kelolaPenggunaToggle');
+        const kelolaPenggunaSubmenu = document.getElementById('kelolaPenggunaSubmenu');
+        const bantuanToggle = document.getElementById('bantuanToggle');
+        const bantuanSubmenu = document.getElementById('bantuanSubmenu');
+
+        kelolaUmkmToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            kelolaUmkmSubmenu.classList.toggle('active');
+        });
+
+        kelolaPenggunaToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            kelolaPenggunaSubmenu.classList.toggle('active');
+        });
+
+        bantuanToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            bantuanSubmenu.classList.toggle('active');
+        });
+
+        // Horizontal tab switching for Bantuan Pengguna
+        const bantuanTabsHorizontal = document.querySelectorAll('.bantuan-tab-horizontal');
+        bantuanTabsHorizontal.forEach(tab => {
+            tab.addEventListener('click', function() {
+                bantuanTabsHorizontal.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update content title based on active tab
+                const tabType = this.getAttribute('data-tab');
+                const contentTitle = document.querySelector('.bantuan-content__title');
+                if (tabType === 'bantuan') {
+                    contentTitle.textContent = 'Pertanyaan';
+                } else {
+                    contentTitle.textContent = 'Riwayat Pertanyaan';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
