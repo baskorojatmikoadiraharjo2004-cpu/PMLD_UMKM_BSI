@@ -49,7 +49,6 @@
             background: var(--primary-teal);
             overflow-y: auto;
             height: 100vh;
-            width: 260px;
         }
         
         .dashboard-header {
@@ -650,6 +649,104 @@
             display: none;
         }
         
+        /* LOGOUT CONFIRMATION MODAL */
+        .logout-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10006;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .logout-modal-container {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            animation: modalSlideIn 0.3s ease;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .logout-modal-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        .logout-modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        
+        .logout-modal-message {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        
+        .logout-modal-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .logout-modal-btn {
+            flex: 1;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-modal-btn-cancel {
+            background: var(--gray-100);
+            color: var(--text-primary);
+        }
+        
+        .logout-modal-btn-cancel:hover {
+            background: var(--gray-200);
+        }
+        
+        .logout-modal-btn-confirm {
+            background: var(--primary-teal);
+            color: var(--white);
+        }
+        
+        .logout-modal-btn-confirm:hover {
+            background: #008C87;
+            box-shadow: 0px 4px 12px 0px rgba(0, 163, 157, 0.3);
+        }
+        
         /* RESPONSIVE */
         @media (max-width: 1200px) {
             .profile-container {
@@ -929,6 +1026,21 @@
         </main>
     </div>
     
+    <!-- Logout Confirmation Modal -->
+    <div class="logout-modal" id="logoutModal">
+        <div class="logout-modal-container">
+            <div class="logout-modal-icon">😢</div>
+            <h3 class="logout-modal-title">Kamu yakin mau keluar dari aplikasi 😢?</h3>
+            <p class="logout-modal-message">
+                Apakah Kamu yakin ingin keluar dari akun? 💼 Semua perubahan yang belum disimpan mungkin akan hilang. Kamu dapat masuk kembali kapan saja untuk melanjutkan. Tekan Keluar untuk melanjutkan 🚪 atau Batal jika ingin tetap berada di akun Kamu 😊.
+            </p>
+            <div class="logout-modal-buttons">
+                <button class="logout-modal-btn logout-modal-btn-cancel" onclick="closeLogoutModal()">Batal</button>
+                <button class="logout-modal-btn logout-modal-btn-confirm" onclick="confirmLogout()">Keluar</button>
+            </div>
+        </div>
+    </div>
+    
     <script>
         // Photo upload preview
         document.getElementById('photoUpload').addEventListener('change', function(e) {
@@ -1012,6 +1124,52 @@
                 e.stopPropagation();
             });
         }
+        
+        // ===== LOGOUT MODAL =====
+        const logoutModal = document.getElementById('logoutModal');
+        const logoutButton = document.querySelector('.profile-menu-item[href="../landing page.html"]');
+        
+        // Intercept logout button click
+        if (logoutButton) {
+            logoutButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                openLogoutModal();
+            });
+        }
+        
+        function openLogoutModal() {
+            logoutModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            // Close dropdown when opening logout modal
+            if (userProfileToggle) {
+                userProfileToggle.classList.remove('active');
+                profileDropdownMenu.classList.remove('active');
+            }
+        }
+        
+        function closeLogoutModal() {
+            logoutModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        function confirmLogout() {
+            // Redirect to landing page
+            window.location.href = '../landing page.html';
+        }
+        
+        // Close logout modal when clicking outside
+        logoutModal.addEventListener('click', function(e) {
+            if (e.target === logoutModal) {
+                closeLogoutModal();
+            }
+        });
+        
+        // Close logout modal with ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && logoutModal.classList.contains('active')) {
+                closeLogoutModal();
+            }
+        });
     </script>
 </body>
 </html>
