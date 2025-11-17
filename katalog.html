@@ -194,19 +194,6 @@
             border-radius: 2px;
         }
 
-        /* Mobile Menu Animation */
-        .mobile-nav-toggle.active span:nth-child(1) {
-            transform: rotate(-45deg) translate(-5px, 6px);
-        }
-
-        .mobile-nav-toggle.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .mobile-nav-toggle.active span:nth-child(3) {
-            transform: rotate(45deg) translate(-5px, -6px);
-        }
-
         .nav-menu a {
             text-decoration: none;
             color: #333;
@@ -732,16 +719,8 @@
                     <img src="assets/images/Logo BSI UMKM Centre.svg" alt="BSI UMKM Center">
                 </a>
             </div>
-            
-            <!-- Mobile Menu Toggle -->
-            <button class="mobile-nav-toggle" onclick="toggleMobileMenu()" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            
             <nav>
-                <ul class="nav-menu" id="mobile-nav">
+                <ul class="nav-menu">
                     <li><a href="landing page.html#tentang">Tentang Kami</a></li>
                     <li><a href="katalog.html">Produk</a></li>
                     <li><a href="faq.html">FAQ</a></li>
@@ -1048,37 +1027,6 @@
             if (productTitle) {
                 productTitle.style.cursor = 'pointer';
             }
-        });
-
-        // Mobile Navigation Functions
-        function toggleMobileMenu() {
-            const nav = document.getElementById('mobile-nav');
-            const toggle = document.querySelector('.mobile-nav-toggle');
-            
-            nav.classList.toggle('active');
-            toggle.classList.toggle('active');
-        }
-        
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', function(event) {
-            const nav = document.getElementById('mobile-nav');
-            const toggle = document.querySelector('.mobile-nav-toggle');
-            
-            if (!nav.contains(event.target) && !toggle.contains(event.target)) {
-                nav.classList.remove('active');
-                toggle.classList.remove('active');
-            }
-        });
-        
-        // Close mobile menu when clicking on a link
-        document.querySelectorAll('#mobile-nav a').forEach(link => {
-            link.addEventListener('click', function() {
-                const nav = document.getElementById('mobile-nav');
-                const toggle = document.querySelector('.mobile-nav-toggle');
-                
-                nav.classList.remove('active');
-                toggle.classList.remove('active');
-            });
         });
     </script>
 </body>

@@ -245,46 +245,6 @@
       color: var(--sekunder);
     }
 
-    /* Mobile Menu Toggle */
-    .mobile-menu-toggle {
-      display: none;
-      background: none;
-      border: none;
-      font-size: 24px;
-      color: var(--primary);
-      cursor: pointer;
-      padding: 8px;
-      border-radius: var(--border-radius);
-      transition: all 0.3s ease;
-    }
-
-    .mobile-menu-toggle:hover {
-      background-color: var(--gray-50);
-    }
-
-    .mobile-menu-toggle span {
-      display: block;
-      width: 25px;
-      height: 3px;
-      background: var(--primary);
-      margin: 5px 0;
-      transition: 0.3s;
-      border-radius: 2px;
-    }
-
-    /* Mobile Menu Animation */
-    .mobile-menu-toggle.active span:nth-child(1) {
-      transform: rotate(-45deg) translate(-5px, 6px);
-    }
-
-    .mobile-menu-toggle.active span:nth-child(2) {
-      opacity: 0;
-    }
-
-    .mobile-menu-toggle.active span:nth-child(3) {
-      transform: rotate(45deg) translate(-5px, -6px);
-    }
-
     .btn-login {
       background: var(--primer);
       color: white;
@@ -676,53 +636,12 @@
       }
 
       .header-content {
-        position: relative;
-      }
-
-      .logo-icon-svg {
-        height: 40px;
-      }
-
-      /* Show mobile menu toggle */
-      .mobile-menu-toggle {
-        display: block;
-      }
-
-      /* Hide desktop navigation */
-      nav {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: var(--white);
         flex-direction: column;
-        padding: 20px;
         gap: 16px;
-        box-shadow: var(--shadow);
-        border-radius: 0 0 12px 12px;
-        transform: translateY(-100%);
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.3s ease;
-        z-index: 1000;
       }
 
-      nav.active {
-        transform: translateY(0);
-        opacity: 1;
-        visibility: visible;
-      }
-
-      nav a {
-        padding: 12px 16px;
-        border-radius: var(--border-radius);
-        text-align: center;
-        font-size: 16px;
-      }
-
-      .btn-login {
-        padding: 8px 16px;
-        font-size: 14px;
+      nav {
+        gap: 24px;
       }
 
       .faq-header h1 {
@@ -750,15 +669,7 @@
             <img src="assets/images/Frame 3.svg" alt="BSI Logo" class="logo-icon-svg">
           </div>
         </div>
-        
-        <!-- Mobile Menu Toggle -->
-        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle navigation">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-        
-        <nav id="mobile-nav">
+        <nav>
           <a href="landing page.html#tentang">Tentang Kami</a>
           <a href="katalog.html">Produk</a>
           <a href="faq.html" class="active">FAQ</a>
@@ -934,37 +845,6 @@
         faqItem.classList.add('active');
       }
     }
-
-    // Mobile Navigation Toggle
-    function toggleMobileMenu() {
-      const nav = document.getElementById('mobile-nav');
-      const toggle = document.querySelector('.mobile-menu-toggle');
-      
-      nav.classList.toggle('active');
-      toggle.classList.toggle('active');
-    }
-    
-    // Close mobile menu when clicking outside
-    document.addEventListener('click', function(event) {
-      const nav = document.getElementById('mobile-nav');
-      const toggle = document.querySelector('.mobile-menu-toggle');
-      
-      if (!nav.contains(event.target) && !toggle.contains(event.target)) {
-        nav.classList.remove('active');
-        toggle.classList.remove('active');
-      }
-    });
-    
-    // Close mobile menu when clicking on a link
-    document.querySelectorAll('#mobile-nav a').forEach(link => {
-      link.addEventListener('click', function() {
-        const nav = document.getElementById('mobile-nav');
-        const toggle = document.querySelector('.mobile-menu-toggle');
-        
-        nav.classList.remove('active');
-        toggle.classList.remove('active');
-      });
-    });
   </script>
 </body>
 </html>
